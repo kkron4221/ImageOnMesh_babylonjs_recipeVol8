@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>T-Shirt Designer - Plane Mode</title>
+    <style>
+        html, body { overflow: hidden; width: 100%; height: 100%; margin: 0; padding: 0; font-family: sans-serif; background: #111; }
+        #renderCanvas { width: 100%; height: 100%; touch-action: none; }
+        #ui { position: absolute; top: 10px; left: 10px; background: rgba(0, 0, 0, 0.9); color: white; padding: 15px; border-radius: 10px; width: 280px; z-index: 10; border: 1px solid #444; max-height: 95vh; overflow-y: auto; }
+        h3 { margin: 0 0 10px 0; border-bottom: 1px solid #555; padding-bottom: 5px; font-size: 1.1em; color: #00d4ff; }
+        .control-group { margin-bottom: 12px; background: #222; padding: 10px; border-radius: 5px; }
+        label { display: block; font-size: 0.8em; color: #aaa; margin-bottom: 5px; }
+        input[type="range"] { width: 100%; cursor: pointer; }
+        
+        /* 切り替えボタンのスタイル */
+        .mode-switch { display: flex; gap: 5px; margin-bottom: 10px; }
+        .mode-switch button { flex: 1; padding: 8px; cursor: pointer; background: #444; color: white; border: none; border-radius: 4px; font-size: 0.8em; transition: 0.3s; }
+        .mode-switch button.active { background: #0078d7; font-weight: bold; }
+
+        .export-btn { width: 100%; padding: 12px; margin-top: 10px; background: #28a745; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        #status { font-size: 0.75em; color: #ffcc00; margin-top: 5px; text-align: center; }
+        span.val { float: right; color: #fff; }
+    </style>
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+</head>
+<body>
+    <div id="ui">
+        <h3>デザイナー パネル</h3>
+        
+        <div class="control-group">
+            <label>表示モード</label>
+            <div class="mode-switch">
+                <button id="modeTorso" class="active">Tシャツ</button>
+                <button id="modePlane">平面</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>ベース加工</label>
+            <label>彩度: <input type="range" id="satSlider" min="0" max="2" step="0.1" value="1"></label>
+            <label><input type="checkbox" id="invCheck"> 色反転</label>
+            <label>色相: <input type="range" id="hueSlider" min="0" max="360" step="1" value="0"></label>
+        </div>
+
+        <div class="control-group">
+            <label>ロゴ調整</label>
+            <label>大きさ: <span id="sizeLabel" class="val">0.5</span><input type="range" id="logoScale" min="0.05" max="2" step="0.05" value="0.5"></label>
+            <label>位置 X: <input type="range" id="logoX" min="0" max="1" step="0.01" value="0.5"></label>
+            <label>位置 Y: <input type="range" id="logoY" min="0" max="1" step="0.01" value="0.3"></label>
+            <label>回転: <span id="rotLabel" class="val">0</span>°<input type="range" id="logoRot" min="0" max="360" step="1" value="0"></label>
+        </div>
+
+        <button id="exportBtn" class="export-btn">デザインを画像で保存</button>
+        <div id="status"></div>
+    </div>
+    <canvas id="renderCanvas"></canvas>
+
+    
+</body>
+</html>
